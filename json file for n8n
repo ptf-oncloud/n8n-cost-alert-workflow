@@ -1,0 +1,130 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "e2a849ce-eff3-465c-b7c9-62cf0833aef3",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b93a21c9-b956-47be-9097-6c9b1831bf2e",
+              "name": "currentCost",
+              "value": 250,
+              "type": "number"
+            },
+            {
+              "id": "696635cc-bcc6-41aa-bd61-3342cfb9a316",
+              "name": "threshold",
+              "value": 200,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        208,
+        0
+      ],
+      "id": "f08614bc-4887-496b-8d3b-da66eba964d6",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Get currentCost and threshold from the input data\nconst currentCost = $json[\"currentCost\"];\nconst threshold = $json[\"threshold\"];\n\nlet message = \"\";\n\nif (currentCost > threshold) {\n  message = `Alert: Current cost (${currentCost}) exceeds the threshold (${threshold})!`;\n} else {\n  message = `Current cost (${currentCost}) is within the threshold (${threshold}).`;\n}\n\n// Return the message as output\nreturn [{ json: { message } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        352,
+        -112
+      ],
+      "id": "d8e239aa-ecbb-4156-83e0-653a4ed3a2ea",
+      "name": "Code"
+    },
+    {
+      "parameters": {
+        "fromEmail": "boss.preston08@gmail.com",
+        "toEmail": "boss.preston08@gmail.com",
+        "subject": "Cost Alert",
+        "emailFormat": "text",
+        "text": "={{ $json.message }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        560,
+        -112
+      ],
+      "id": "1368de56-45aa-4e0b-afa4-6d292d361458",
+      "name": "Send email",
+      "webhookId": "c7b50fa7-0fa6-4803-a2c7-934c06b0ce00",
+      "credentials": {
+        "smtp": {
+          "id": "XE8jXu8ghDsfElR4",
+          "name": "SMTP account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code": {
+      "main": [
+        [
+          {
+            "node": "Send email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "b9585bcf-6b4a-43a2-a567-40a4cb9b2eb8",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "54cd4abf80e3fd09e72d5fe8140ea5498d6dddc8151b01ef17bb66f9ff2adbe2"
+  },
+  "id": "DIjaBXZd3DAcvGeu",
+  "tags": []
+}
